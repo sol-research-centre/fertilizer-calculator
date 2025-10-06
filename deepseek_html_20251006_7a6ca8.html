@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Nutrient Converter - ppm to kg/ha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .unit {
+            min-width: 80px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .result-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .result-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .formula-info {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #4CAF50;
+        }
+
+        .formula-info h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .formula-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+
+        .conversion-factor {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .unit {
+                text-align: center;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Soil Nutrient Converter</h1>
+            <p>Convert soil nutrient concentrations from ppm to kg/ha</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-group">
+                <label for="nitrogen">Nitrogen (N) Concentration</label>
+                <div class="input-group">
+                    <input type="number" id="nitrogen" placeholder="Enter ppm value" step="0.1" min="0">
+                    <span class="unit">ppm</span>
+                </div>
+                <div class="result-group">
+                    <strong>Converted Value:</strong>
+                    <span class="result-value" id="nitrogen-result">0.00 kg/ha</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phosphorus">Phosphorus (P₂O₅) Concentration</label>
+                <div class="input-group">
+                    <input type="number" id="phosphorus" placeholder="Enter ppm value" step="0.1" min="0">
+                    <span class="unit">ppm</span>
+                </div>
+                <div class="result-group">
+                    <strong>Converted Value:</strong>
+                    <span class="result-value" id="phosphorus-result">0.00 kg/ha</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="potassium">Potassium (K₂O) Concentration</label>
+                <div class="input-group">
+                    <input type="number" id="potassium" placeholder="Enter ppm value" step="0.1" min="0">
+                    <span class="unit">ppm</span>
+                </div>
+                <div class="result-group">
+                    <strong>Converted Value:</strong>
+                    <span class="result-value" id="potassium-result">0.00 kg/ha</span>
+                </div>
+            </div>
+
+            <div class="formula-info">
+                <h3>📊 Conversion Formulas Used</h3>
+                <div class="formula-item">
+                    <strong>Nitrogen (N):</strong> ppm × <span class="conversion-factor">20</span> = kg/ha
+                </div>
+                <div class="formula-item">
+                    <strong>Phosphorus (P₂O₅):</strong> ppm × <span class="conversion-factor">2</span> = kg/ha
+                </div>
+                <div class="formula-item">
+                    <strong>Potassium (K₂O):</strong> ppm × <span class="conversion-factor">2</span> = kg/ha
+                </div>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                    Based on standard soil depth of 15cm and bulk density considerations.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get all input elements
+        const nitrogenInput = document.getElementById('nitrogen');
+        const phosphorusInput = document.getElementById('phosphorus');
+        const potassiumInput = document.getElementById('potassium');
+        
+        // Get all result elements
+        const nitrogenResult = document.getElementById('nitrogen-result');
+        const phosphorusResult = document.getElementById('phosphorus-result');
+        const potassiumResult = document.getElementById('potassium-result');
+
+        // Conversion factors from the formulas
+        const conversionFactors = {
+            nitrogen: 20,    // ppm × 20 = kg/ha
+            phosphorus: 2,   // ppm × 2 = kg/ha
+            potassium: 2     // ppm × 2 = kg/ha
+        };
+
+        // Function to update results
+        function updateResults() {
+            // Nitrogen conversion
+            const nitrogenValue = parseFloat(nitrogenInput.value) || 0;
+            const nitrogenKgHa = nitrogenValue * conversionFactors.nitrogen;
+            nitrogenResult.textContent = `${nitrogenKgHa.toFixed(2)} kg/ha`;
+
+            // Phosphorus conversion
+            const phosphorusValue = parseFloat(phosphorusInput.value) || 0;
+            const phosphorusKgHa = phosphorusValue * conversionFactors.phosphorus;
+            phosphorusResult.textContent = `${phosphorusKgHa.toFixed(2)} kg/ha`;
+
+            // Potassium conversion
+            const potassiumValue = parseFloat(potassiumInput.value) || 0;
+            const potassiumKgHa = potassiumValue * conversionFactors.potassium;
+            potassiumResult.textContent = `${potassiumKgHa.toFixed(2)} kg/ha`;
+        }
+
+        // Add event listeners for real-time conversion
+        nitrogenInput.addEventListener('input', updateResults);
+        phosphorusInput.addEventListener('input', updateResults);
+        potassiumInput.addEventListener('input', updateResults);
+
+        // Initialize with zero values
+        updateResults();
+    </script>
+</body>
+</html>
